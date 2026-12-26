@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İlk uygulamanı AI ile yap: 5 adımlık rehber</title>
+<meta name="description" content="Fikirden mağazaya 5 adım: komutlar, Claude'a yazacağın istekler ve ücretsiz videolar.">
+<meta property="og:title" content="İlk uygulamanı AI ile yap">
+<meta property="og:description" content="Fikirden mağazaya 5 adım: komutlar, Claude'a yazacağın istekler ve ücretsiz videolar.">
+<meta property="og:image" content="https://uemirhanselim.github.io/rehber/ilk-uygulama/og.jpg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7.4' fill='%23FFE24A'/><path d='M16 8v12m-5-5 5 5 5-5M10 24h12' fill='none' stroke='%2316181D' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+@font-face{font-family:SG;src:url(varlik/sg-ext.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:SG;src:url(varlik/sg-latin.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:JB;src:url(varlik/jb-ext.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:JB;src:url(varlik/jb-latin.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+:root{--murekkep:#16181D;--ikincil:#565D6B;--cizgi:#DFE3EA;--sari:#FFE24A;--mavi:#0A55E0;--gri:#F3F5F8}
+*{box-sizing:border-box}pre,code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--murekkep);font:400 17px/1.55 SG,system-ui,sans-serif}
+.sayfa{max-width:680px;margin:0 auto;padding:0 20px}
+a{color:var(--mavi);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--mavi);outline-offset:3px;border-radius:6px}
+h1{font-size:clamp(35px,9.4vw,56px);line-height:1.04;letter-spacing:-.04em;font-weight:800;margin:38px 0 16px;text-wrap:balance}
+.giris{font-size:19px;line-height:1.5;color:var(--ikincil);margin:0 0 22px;max-width:36em}
+.pdf{display:inline-block;background:var(--murekkep);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:13px}
+/* Ana ekran: benim uygulamalarım + senin yüklenen uygulaman */
+.ekran{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0;padding:26px 0 0;list-style:none}
+.ekran li{text-align:center;font-size:13px;font-weight:600;min-width:0}
+.ekran img,.senin{width:100%;max-width:92px;aspect-ratio:1;border-radius:22.5%;display:block;margin:0 auto 7px}
+.ekran a{color:inherit;text-decoration:none}
+.senin{position:relative;overflow:hidden;background:var(--sari);display:grid;place-items:center}
+.senin svg{width:54%;height:54%}
+.pasta{position:absolute;inset:0;--y:0;background:conic-gradient(transparent calc(var(--y)*1%),rgba(22,24,29,.62) 0);-webkit-mask:radial-gradient(circle closest-side,#000 74%,transparent 75%);mask:radial-gradient(circle closest-side,#000 74%,transparent 75%);transition:--y .6s}
+.halka{position:absolute;inset:0;background:rgba(22,24,29,.62);-webkit-mask:radial-gradient(circle closest-side,transparent 82%,#000 83%);mask:radial-gradient(circle closest-side,transparent 82%,#000 83%)}
+.bitti .pasta,.bitti .halka{opacity:0;transition:opacity .5s}
+@property --y{syntax:"<number>";inherits:false;initial-value:0}
+.durum{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--cizgi);margin-top:30px}
+.durum .sayfa{display:flex;align-items:center;gap:12px;height:58px;font-weight:700;font-size:15.5px}
+.durum .senin{width:36px;margin:0;flex:none}.durum span{color:var(--ikincil);font-weight:500;margin-left:auto;font-size:15px}
+section{padding:46px 0 6px}section+section{border-top:1px solid var(--cizgi);margin-top:40px}
+h2{font-size:clamp(27px,6.6vw,36px);line-height:1.1;letter-spacing:-.033em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+.adim h2{display:flex;gap:14px;align-items:center}.adim h2 b{flex:none;width:46px;height:46px;border-radius:22.5%;background:var(--sari);display:grid;place-items:center;font-size:25px;letter-spacing:0}
+h3{font-size:19px;letter-spacing:-.015em;margin:28px 0 6px;font-weight:750}
+p{margin:0 0 14px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin-bottom:6px}
+.sonuc{background:var(--gri);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.kod{position:relative;background:var(--murekkep);color:#fff;border-radius:14px;margin:8px 0 14px;overflow:hidden}
+.kod pre{margin:0;padding:15px 16px;font:500 14.5px/1.55 JB,ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.kod button{display:block;width:100%;min-height:46px;border:0;border-top:1px solid #363A44;background:#23262E;color:#fff;font:700 15px SG,sans-serif;cursor:pointer}
+.kod button:hover{background:#2E323C}.kod button.tamam{background:var(--sari);color:var(--murekkep)}
+.kod mark{background:var(--sari);color:var(--murekkep);border-radius:4px;padding:0 4px}
+.linkler{list-style:none;padding:0;margin:8px 0 14px}.linkler li{margin:0;border-top:1px solid var(--cizgi);padding:13px 0}.linkler li:last-child{border-bottom:1px solid var(--cizgi)}
+.linkler a{font-weight:650;font-size:17px;line-height:1.35}.linkler small{display:block;color:var(--ikincil);font-size:15px;margin-top:2px}
+.yap{list-style:none;padding:0;margin:8px 0 0}.yap label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;cursor:pointer;min-height:46px}
+.yap input{appearance:none;-webkit-appearance:none;flex:none;width:25px;height:25px;margin:1px 0 0;border:2px solid #8B93A3;border-radius:7px;display:grid;place-items:center;cursor:pointer}
+.yap input:checked{background:var(--sari);border-color:var(--murekkep)}.yap input:checked:after{content:"";width:6px;height:12px;border:solid var(--murekkep);border-width:0 3px 3px 0;transform:translateY(-1.5px) rotate(43deg)}
+.yap input:checked+span{color:var(--ikincil)}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px}td,th{text-align:left;padding:12px 8px 12px 0;border-bottom:1px solid var(--cizgi);vertical-align:top;font-weight:400}td:last-child{text-align:right;font-weight:750;padding-right:0;white-space:nowrap}th small{display:block;color:var(--ikincil);font-size:15px}
+details{border-top:1px solid var(--cizgi)}details:last-of-type{border-bottom:1px solid var(--cizgi)}summary{cursor:pointer;font-weight:700;padding:15px 0;font-size:17.5px}details p{color:var(--ikincil)}
+code{font:500 .9em JB,monospace;background:var(--gri);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+footer{margin-top:52px;background:var(--murekkep);color:#C9CDD6;padding:44px 0 60px}footer h2{color:#fff}footer a{color:#fff}footer .ig{display:inline-block;background:var(--sari);color:var(--murekkep);font-weight:750;text-decoration:none;padding:13px 20px;border-radius:13px;margin:6px 0 20px}footer p{font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{@page{size:A4;margin:12mm 14mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:10.4pt;line-height:1.4}.sayfa{max-width:none;padding:0}.durum,.pdf,.kod button,.ekranda{display:none}.ekran{grid-template-columns:repeat(5,64px);gap:22px;padding-top:0}.ekran li{font-size:8.5pt}h1{font-size:32pt;letter-spacing:-.02em;margin-top:22px}h2{font-size:19pt;letter-spacing:-.015em;margin-bottom:9px}h3{font-size:12pt;letter-spacing:0;margin:13px 0 4px;break-after:avoid}p,ul,ol{margin-bottom:7px}li{margin-bottom:3px}section{padding:16px 0 0}section+section{margin-top:18px}.adim{break-before:page;border-top:0!important;margin-top:0!important;padding-top:0}.adim h2 b{width:38px;height:38px;font-size:20px}.sonuc{padding:9px 13px;margin-bottom:10px}.kod{margin:5px 0 8px;border-radius:10px}.kod pre{font-family:Menlo,monospace;font-size:8.8pt;line-height:1.45;padding:9px 12px}code{font-family:Menlo,monospace}.kod,.linkler li,.sonuc,tr,.yap li,details{break-inside:avoid}.linkler,.yap{margin:4px 0 6px}.linkler li{padding:5px 0}.linkler a{font-size:10.6pt}.linkler small,th small{font-size:9.2pt;margin-top:0}.yap label{padding:3px 0;min-height:0}.yap input{width:17px;height:17px;border-radius:5px;margin-top:0}summary{padding:9px 0 4px;font-size:11.5pt}footer{background:none;color:#444;padding:12px 0 0;margin-top:14px;break-inside:avoid}footer h2{color:#16181D}footer a{color:var(--mavi)}footer .ig{padding:8px 15px;margin:3px 0 9px}footer p{font-size:9.6pt}}
+</style>
+</head>
+<body>
+<header class="sayfa">
+  <ul class="ekran">
+    <li><a href="https://apps.apple.com/app/id6818562757"><img src="varlik/dhikrlock.jpg" alt="">Dhikr Lock</a></li>
+    <li><a href="https://apps.apple.com/app/id6831313877"><img src="varlik/onyra.jpg" alt="">Onyra</a></li>
+    <li><a href="https://apps.apple.com/app/id6827594811"><img src="varlik/habitfold.jpg" alt="">Habitfold</a></li>
+    <li><a href="https://apps.apple.com/app/id6838745742"><img src="varlik/bakeworth.jpg" alt="">Bakeworth</a></li>
+    <li><div class="senin"><svg viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><div class="halka"></div><div class="pasta"></div></div><span class="yazi">Seninki</span></li>
+  </ul>
+  <h1>Kod yazmayı unutsam ilk uygulamamı AI ile böyle yapardım</h1>
+  <p class="giris">İlk dört ikon benim App Store’daki uygulamalarım. Beşincisi senin. Aşağıda 5 adımın komutları, Claude’a yazacağın istekler ve ücretsiz videolar var. <span class="ekranda">Yaptıklarını işaretle, kaldığın yer bu cihazda saklanır.</span></p>
+  <a class="pdf" href="ilk-uygulama-rehberi.pdf" download>PDF olarak indir</a>
+</header>
+
+<div class="durum"><div class="sayfa"><div class="senin"><svg viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><div class="halka"></div><div class="pasta"></div></div>Senin uygulaman<span id="sayac" aria-live="polite">Henüz başlamadın</span></div></div>
+
+<main class="sayfa">
+<section>
+  <h2>Toplam ne kadar tutar?</h2>
+  <table>
+    <tr><th>Flutter, VS Code, Android Studio, Xcode<small>Uygulamayı yapan araçlar</small></th><td>Ücretsiz</td></tr>
+    <tr><th>Claude Pro<small>Claude Code ücretsiz planda yok, en ucuz bununla açılıyor</small></th><td>20 $ / ay</td></tr>
+    <tr><th>Google Play hesabı<small>Uygulamayı yükleyeceğin zaman aç</small></th><td>25 $, bir kere</td></tr>
+    <tr><th>Apple geliştirici hesabı<small>Sadece App Store’a çıkacaksan</small></th><td>99 $ / yıl</td></tr>
+  </table>
+  <p>Mağaza hesaplarını en sona bırak. İlk 4 adımı onlar olmadan yapabilirsin.</p>
+</section>
+
+<section class="adim" id="adim-1">
+  <h2><b>1</b>Fikri tek ekrana indir</h2>
+  <p class="sonuc">Bir akşam yeter. Sonunda elinde <code>SPEC.md</code> adında tek sayfalık bir plan olur.</p>
+  <p>Seni her gün uğraştıran bir derdi seç. Kendi derdin olunca uygulamanın işe yarayıp yaramadığını kimseye sormadan anlarsın.</p>
+  <p>Sonra mağazada aynı işi yapan 3 uygulama bul, 1 ve 2 yıldızlı yorumlarını oku. İnsanların kızdığı şey senin ilk özelliğin olabilir.</p>
+  <h3>Claude’a yazacağın istek</h3>
+  <p>Claude Code’u 2. adımda kuracaksın. Beklemek istemezsen bunu claude.ai’daki ücretsiz sohbete de yapıştırabilirsin.</p>
+  <div class="kod"><pre>Basit bir mobil uygulama yapmak istiyorum: <mark>fikrini bir cümleyle buraya yaz</mark>
+
+Daha önce hiç uygulama yapmadım. Planı yazabilecek kadar anlayana dek bana tek tek soru sor. İlk sürüm tek ekranda tek iş yapsın, fazlasını "sonraki sürüm" listesine at.
+
+Sorular bitince planı SPEC.md dosyasına yaz: kim kullanacak, ana ekranda ne var, ilk sürümde neler yok, bittiğini nasıl anlarız.</pre></div>
+  <h3>İzle</h3>
+  <ul class="linkler">
+    <li><a href="https://www.youtube.com/watch?v=Th8JoIan4dg">How to Get and Evaluate Startup Ideas</a><small>Y Combinator, 32 dakika, İngilizce. İyi fikir nasıl bulunur, kötüsü nasıl elenir.</small></li>
+    <li><a href="https://www.youtube.com/watch?v=vDXkpJw16os">How to Get and Test Startup Ideas</a><small>Y Combinator, 6 dakika, İngilizce. Vaktin azsa sadece bunu izle.</small></li>
+  </ul>
+  <h3>Bitti mi?</h3>
+  <ul class="yap">
+    <li><label><input type="checkbox"><span>Çözeceğim derdi tek cümleyle yazdım</span></label></li>
+    <li><label><input type="checkbox"><span>3 benzer uygulamanın kötü yorumlarını okudum</span></label></li>
+    <li><label><input type="checkbox"><span>SPEC.md hazır, içinde “ilk sürümde neler yok” listesi var</span></label></li>
+  </ul>
+</section>
+
+<section class="adim" id="adim-2">
+  <h2><b>2</b>Claude Code’u kur</h2>
+  <p class="sonuc">Bir akşam ayır, indirmeler uzun sürüyor. Sonunda bilgisayarında Claude Code ve Flutter çalışır.</p>
+  <h3>Claude Code, Mac ve Linux</h3>
+  <p>Terminal uygulamasını aç, yapıştır, Enter’a bas.</p>
+  <div class="kod"><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+  <h3>Claude Code, Windows</h3>
+  <p>Başlat menüsünden PowerShell’i aç, yapıştır, Enter’a bas.</p>
+  <div class="kod"><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+  <p>Bitince yeni bir terminal penceresi aç ve <code>claude</code> yaz. İlk açılışta tarayıcıdan hesabına giriş yaparsın.</p>
+  <h3>Flutter</h3>
+  <p>En kolay yolu VS Code. Önce <a href="https://code.visualstudio.com">VS Code</a>’u kur, eklentilerden “Flutter”ı ekle, sonra komut paletinden (Cmd/Ctrl + Shift + P) <b>Flutter: New Project</b> deyip <b>Download SDK</b>’yı seç. Android için <a href="https://developer.android.com/studio">Android Studio</a>, iPhone için Mac’te App Store’dan Xcode da gerekiyor.</p>
+  <p>Eksik kalanı Claude’a tamamlat:</p>
+  <div class="kod"><pre>Bu bilgisayarda Flutter ile uygulama yapacağım. flutter doctor çalıştır, neyin eksik olduğunu sade bir dille anlat, sonra eksikleri sırayla birlikte tamamlayalım. Bir şey kurmadan önce ne işe yaradığını tek cümleyle söyle.</pre></div>
+  <h3>İzle ve oku</h3>
+  <ul class="linkler">
+    <li><a href="https://www.youtube.com/watch?v=_mFaBrLWC3o">Claude’u bugün öğrensem böyle başlardım</a><small>Can Deger, 11 dakika, Türkçe</small></li>
+    <li><a href="https://www.youtube.com/watch?v=hwIZHSiCNmk">Yeni başlayanlar için Claude Code nasıl kullanılır?</a><small>Doruk Yalçınsoy, 5 dakika, Türkçe</small></li>
+    <li><a href="https://www.youtube.com/watch?v=EnKZYZmkWDQ">Windows’ta Flutter kurulumu, adım adım</a><small>Tech Code Space, 17 dakika, Türkçe</small></li>
+    <li><a href="https://code.claude.com/docs/en/terminal-guide">Terminal rehberi</a><small>Claude Code belgeleri, İngilizce. Terminali hiç açmadıysan buradan başla.</small></li>
+    <li><a href="https://docs.flutter.dev/install/quick">Flutter hızlı kurulum</a><small>Flutter’ın resmî sayfası, İngilizce</small></li>
+  </ul>
+  <h3>Bitti mi?</h3>
+  <ul class="yap">
+    <li><label><input type="checkbox"><span><code>claude --version</code> yazınca sürüm numarası çıkıyor</span></label></li>
+    <li><label><input type="checkbox"><span><code>flutter doctor</code> Flutter satırında yeşil işaret gösteriyor</span></label></li>
+    <li><label><input type="checkbox"><span>Android Studio ya da Xcode kurulu</span></label></li>
+  </ul>
+</section>
+
+<section class="adim" id="adim-3">
+  <h2><b>3</b>İlk sürümü yaptır</h2>
+  <p class="sonuc">Akşamları uğraşırsan 1-2 hafta düşün. Sonunda SPEC.md’deki tek iş çalışıyor olur.</p>
+  <h3>Projeyi aç</h3>
+  <p><code>com.adin</code> yerine kendi adını yaz: küçük harf, Türkçe karakter yok. Boş bırakırsan proje <code>com.example</code> olur, Google Play de bunu kabul etmez.</p>
+  <div class="kod"><pre>flutter create --org com.adin ilk_uygulamam
+cd ilk_uygulamam
+git init
+claude</pre></div>
+  <p>SPEC.md dosyanı bu klasörün içine taşı.</p>
+  <h3>İlk istek: sadece ana ekran</h3>
+  <div class="kod"><pre>SPEC.md'yi oku. Sadece ana ekranı yap, diğer ekranlara dokunma. Veriler şimdilik telefonda saklansın, üyelik ekleme.
+
+Bitince flutter analyze ve flutter test çalıştır, sonucu bana göster. Sonra ne yaptığını, hangi dosyada ne olduğunu kod bilmeyen birine anlatır gibi özetle.</pre></div>
+  <h3>Tasarımı görüntüyle anlat</h3>
+  <p>Beğendiğin bir uygulamanın ekran görüntüsünü al, Claude Code’a yapıştır ve altına yaz. Amaç düzeni almak, aynısını kopyalamak değil. Apple taklit uygulamaları reddediyor.</p>
+  <div class="kod"><pre>Bu ekranın düzenini örnek al: boşluklar, yazı boyları, buton yeri. Renkler ve ikonlar bana özel olsun, bire bir kopyalama. Koyu modda da okunsun.</pre></div>
+  <h3>Çalışan her adımı kaydet</h3>
+  <div class="kod"><pre>Bu hâli çalışıyor. Git'e kaydet, açıklamasına ne eklediğimizi yaz.</pre></div>
+  <p>Bir şey bozulursa: “Son kaydettiğimiz hâle dön, ama önce neyi sileceğini söyle.”</p>
+  <h3>İzle ve oku</h3>
+  <ul class="linkler">
+    <li><a href="https://www.youtube.com/watch?v=KJoiphc5x2E">Claude Code ile 0’dan uygulama, 1. bölüm</a><small>Uğur Keşkekçi, 32 dakika, Türkçe. Serinin devamı da var.</small></li>
+    <li><a href="https://www.youtube.com/watch?v=ijHxGWFnrNA">Claude Code ile mobil uygulama geliştirirken asıl bilmen gerekenler</a><small>Onur Builds, 10 dakika, Türkçe</small></li>
+    <li><a href="https://code.claude.com/docs/en/best-practices">Claude Code’dan iyi sonuç almak</a><small>Claude Code belgeleri, İngilizce</small></li>
+  </ul>
+  <h3>Bitti mi?</h3>
+  <ul class="yap">
+    <li><label><input type="checkbox"><span>Ana ekran çalışıyor</span></label></li>
+    <li><label><input type="checkbox"><span>Uygulamayı kapatıp açınca verilerim duruyor</span></label></li>
+    <li><label><input type="checkbox"><span>Çalışan hâli Git’e kaydettim</span></label></li>
+  </ul>
+</section>
+
+<section class="adim" id="adim-4">
+  <h2><b>4</b>Kendi telefonunda dene</h2>
+  <p class="sonuc">Birkaç akşam sürer. Sonunda uygulama senin ve 5 arkadaşının elinde denenmiş olur.</p>
+  <h3>Android</h3>
+  <ol>
+    <li>Ayarlar’da telefon bilgilerini aç, yapım (derleme) numarasına 7 kez dokun. Geliştirici seçenekleri açılır.</li>
+    <li>Geliştirici seçeneklerinden USB hata ayıklamayı aç.</li>
+    <li>Kabloyu tak, telefonda çıkan izni onayla.</li>
+  </ol>
+  <h3>iPhone</h3>
+  <ol>
+    <li>Mac’te Xcode’a Apple hesabınla gir. Ücretsiz hesap yeterli, ama uygulama 7 gün sonra açılmaz, yeniden yüklersin.</li>
+    <li>iPhone’u kabloyla bağla, Ayarlar’dan Gizlilik ve Güvenlik’e girip Geliştirici Modu’nu aç.</li>
+  </ol>
+  <h3>Sonra ikisinde de</h3>
+  <div class="kod"><pre>flutter devices
+flutter run</pre></div>
+  <p>Uygulama açıkken kodda bir şey değişince terminalde <code>r</code> tuşuna bas, ekran saniyeler içinde yenilenir. Kabloyu çıkarıp gezdireceksen <code>flutter run --release</code> ile yükle.</p>
+  <h3>Hata çıkınca</h3>
+  <div class="kod"><pre>Ne yaptım: <mark>Kaydet'e bastım</mark>
+Ne bekledim: <mark>Listeye eklensin</mark>
+Ne oldu: <mark>Ekran bembeyaz kaldı</mark>
+
+Ekran görüntüsü ekte. Önce sebebini bul ve bana anlat, sonra düzelt. Aynı hata tekrar olmasın diye bir test ekle.</pre></div>
+  <h3>İzle</h3>
+  <ul class="linkler">
+    <li><a href="https://www.youtube.com/watch?v=_T_7sDX3CB0">Android telefonu emülatör gibi kullanma</a><small>HQ NET, 5 dakika, Türkçe</small></li>
+    <li><a href="https://www.youtube.com/watch?v=aM3QnAT-Q-Q">iPhone’u Xcode’a bağlama</a><small>Noah Does Coding, 5 dakika, İngilizce</small></li>
+    <li><a href="https://www.youtube.com/watch?v=sgPQklGe2K8">Hot reload nasıl çalışıyor?</a><small>Flutter’ın kendi kanalı, 2 dakika, İngilizce</small></li>
+  </ul>
+  <h3>Bitti mi?</h3>
+  <ul class="yap">
+    <li><label><input type="checkbox"><span>Uçak modunda, koyu modda ve büyük yazıyla denedim</span></label></li>
+    <li><label><input type="checkbox"><span>İzinleri reddettim, uygulama çökmedi</span></label></li>
+    <li><label><input type="checkbox"><span>5 kişiye verdim, hiç yardım etmeden izledim</span></label></li>
+    <li><label><input type="checkbox"><span>Takıldıkları yerleri düzelttim</span></label></li>
+  </ul>
+</section>
+
+<section class="adim" id="adim-5">
+  <h2><b>5</b>Mağazaya yükle</h2>
+  <p class="sonuc">Google’ın 14 günlük testi yüzünden 3 hafta kadar düşün. Sonunda uygulamanın bir mağaza linki olur.</p>
+  <h3>Google Play</h3>
+  <ol>
+    <li>Play Console hesabı aç, 25 doları öde, kimliğini doğrulat.</li>
+    <li>13 Kasım 2023’ten sonra açılan kişisel hesaplar önce kapalı test yapıyor: en az 12 kişi, aralıksız 14 gün. Biri çıkarsa sayı düşer, o yüzden 15 kişi çağır.</li>
+    <li>14 gün dolunca Play Console’dan yayın izni iste. Google bunu genelde 7 gün içinde cevaplıyor.</li>
+  </ol>
+  <div class="kod"><pre>Android için yayın imzasını kur ve flutter build appbundle ile paketi hazırla. Anahtar dosyasını ve şifresini Git'e ekleme. Dosyanın nerede durduğunu ve nasıl yedekleyeceğimi anlat.</pre></div>
+  <h3>App Store</h3>
+  <ol>
+    <li>Apple Developer Program’a katıl (yılda 99 dolar).</li>
+    <li>Mac’te <code>flutter build ipa</code> çalıştır, çıkan dosyayı Transporter uygulamasıyla yükle. Mac’in yoksa Codemagic gibi bir bulut servisi derleyebilir.</li>
+    <li>İstersen önce TestFlight’ta dene, sonra incelemeye gönder. Apple başvuruların %90’ını 48 saatten kısa sürede inceliyor.</li>
+  </ol>
+  <h3>Reddedilmemek için</h3>
+  <p>Apple’a göre çözülmeyen sorunların %40’tan fazlası tamamlanmamış uygulamalar. Göndermeden Claude’a kontrol ettir:</p>
+  <div class="kod"><pre>Uygulamayı mağazaya göndereceğim. Apple ve Google'ın inceleme kurallarına göre projeyi kontrol et: çöken ekran, çalışmayan link, "yakında" yazan yer, eksik izin açıklaması, gizlilik politikası, uygulamayla uyuşmayan ekran görüntüsü. Bulduklarını önem sırasıyla listele, düzeltmeden önce bana sor.</pre></div>
+  <h3>İzle ve oku</h3>
+  <ul class="linkler">
+    <li><a href="https://www.youtube.com/watch?v=IthuOQ12J_w">App Store’a uygulama yükleme</a><small>Eren AKTAŞ, 17 dakika, Türkçe</small></li>
+    <li><a href="https://www.youtube.com/watch?v=GvlDPVBhf8k">Google Play kapalı test rehberi</a><small>Emre Kabalı, 9 dakika, Türkçe</small></li>
+    <li><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=tr">Google’ın 12 kişilik test kuralı</a><small>Resmî sayfa</small></li>
+    <li><a href="https://developer.apple.com/distribute/app-review/">Apple’ın en sık ret sebepleri</a><small>Resmî sayfa, İngilizce</small></li>
+    <li><a href="https://docs.flutter.dev/deployment/android">Flutter’da Android yayını</a><small>Resmî sayfa, İngilizce. <a href="https://docs.flutter.dev/deployment/ios" style="font-weight:400;font-size:inherit">iPhone için olanı</a> da var.</small></li>
+  </ul>
+  <h3>Bitti mi?</h3>
+  <ul class="yap">
+    <li><label><input type="checkbox"><span>İkon ve ekran görüntüleri hazır</span></label></li>
+    <li><label><input type="checkbox"><span>Gizlilik politikası ve destek sayfası açılıyor</span></label></li>
+    <li><label><input type="checkbox"><span>Giriş varsa incelemeci için test hesabı yazdım</span></label></li>
+    <li><label><input type="checkbox"><span>Uygulamam yayında</span></label></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Takılırsan</h2>
+  <details><summary>“command not found” yazıyor</summary><p>Terminali kapatıp yeni pencere aç. Düzelmezse yazının tamamını kopyalayıp Claude’a yapıştır.</p></details>
+  <details><summary>Claude aynı hatayı düzeltip duruyor</summary><p>Sohbet dolmuş olabilir. <code>/clear</code> yaz, temiz başla ve hatayı üç satırla yeniden anlat: ne yaptım, ne bekledim, ne oldu. Düzeltmeden önce sebebini kanıtlamasını iste.</p></details>
+  <details><summary>Windows’um var, iPhone uygulaması yapabilir miyim?</summary><p>Yaparsın. Flutter kodu iki telefonda da çalışıyor, sadece iPhone paketini derlemek için Mac gerekiyor. Codemagic gibi bulut servisleri bu işi senin yerine yapıyor. İlk uygulamada Android’le başlamak daha kolay.</p></details>
+  <details><summary>Telefonum <code>flutter devices</code> listesinde yok</summary><p>Kablo sadece şarj kablosu olabilir, başka kabloyla dene. Android’de USB hata ayıklamanın, iPhone’da Geliştirici Modu’nun açık olduğuna bak.</p></details>
+</section>
+</main>
+
+<footer><div class="sayfa">
+  <h2>Uygulaman bitince bana göster</h2>
+  <p>Linkini DM’den at, bakarım. Yeni rehberler de Instagram’da.</p>
+  <a class="ig" href="https://www.instagram.com/uemirhanselim.dev/">@uemirhanselim.dev</a>
+  <p>Hazırlayan Emirhan Selim Uzun, <a href="https://uemirhanselim.github.io">uemirhanselim.github.io</a>. Fiyatlar ve mağaza kuralları 26 Aralık 2026’da resmî sayfalardan kontrol edildi. Videolar kendi kanallarına ait, hiçbiri reklam değil.</p>
+</div></footer>
+<script>
+(function(){
+  var K='ilk-uygulama-v1',k=[].slice.call(document.querySelectorAll('.yap input')),d={};
+  try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  function ciz(){
+    var n=k.filter(function(c){return c.checked}).length,y=Math.round(n/k.length*100);
+    document.querySelectorAll('.pasta').forEach(function(p){p.style.setProperty('--y',y)});
+    document.querySelectorAll('.senin').forEach(function(s){s.classList.toggle('bitti',n===k.length)});
+    document.getElementById('sayac').textContent=n===0?'Henüz başlamadın':n===k.length?'Yüklendi, tebrikler':'%'+y+' yüklendi';
+  }
+  k.forEach(function(c,i){c.checked=!!d[i];c.addEventListener('change',function(){d[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}ciz()})});
+  ciz();
+  document.querySelectorAll('.kod').forEach(function(b){
+    var t=b.querySelector('pre').textContent,u=document.createElement('button');u.type='button';u.textContent='Kopyala';b.appendChild(u);
+    function oldu(ok){u.textContent=ok?'Kopyalandı':'Kopyalanamadı, basılı tutup seç';u.classList.toggle('tamam',ok);setTimeout(function(){u.textContent='Kopyala';u.classList.remove('tamam')},1800)}
+    function eski(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();oldu(ok)}
+    u.addEventListener('click',function(){if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(function(){oldu(true)},eski);else eski()});
+  });
+  addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(x){x.open=true})});
+})();
+</script>
+</body>
+</html>
