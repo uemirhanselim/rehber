@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code’da ilk yapacağın 5 ayar: 5 adımlık rehber</title>
+<meta name="description" content="CLAUDE.md, yasaklar, otomatik kontrol, skill ve geri alma. Hazır dosyalar, istekler ve videolar.">
+<meta property="og:title" content="Claude Code’da ilk yapacağın 5 ayar">
+<meta property="og:description" content="CLAUDE.md, yasaklar, otomatik kontrol, skill ve geri alma. Hazır dosyalar, istekler ve videolar.">
+<meta property="og:image" content="https://uemirhanselim.github.io/rehber/claude-code-ayarlari/og.jpg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7.4' fill='%23FFE24A'/><path d='M16 8v12m-5-5 5 5 5-5M10 24h12' fill='none' stroke='%2316181D' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="../ortak/stil.css">
+</head>
+<body data-ad="claude-code-ayarlari" data-bitti="Hepsi tamam">
+<header class="sayfa">
+  <ul class="gorsel dosyalar"><li><a href="#adim-1"><span><code>CLAUDE.md</code><small>Projeni anlatır</small></span><i></i></a></li><li><a href="#adim-2"><span><code>.claude/settings.json</code><small>Yasakları koyar</small></span><i></i></a></li><li><a href="#adim-3"><span><code>Stop hook</code><small>İş bitince kontrol eder</small></span><i></i></a></li><li><a href="#adim-4"><span><code>/surum</code><small>Uzun işi tek komut yapar</small></span><i></i></a></li><li><a href="#adim-5"><span><code>Esc Esc</code><small>Bozulan işi geri alır</small></span><i></i></a></li></ul>
+  <h1>Claude Code’u bugün kursam ilk bu 5 ayarı yapardım</h1>
+  <p class="giris">Dosyalar hazır, kopyalayıp projene koyman yeter. Örnekler Flutter için. Başka bir dil kullanıyorsan sadece kontrol komutunu değiştir. <span class="ekranda">Yaptıklarını işaretle, kaldığın yer bu cihazda saklanır.</span></p>
+  <a class="pdf" href="claude-code-ayarlari.pdf" download>PDF olarak indir</a>
+</header>
+<div class="durum"><div class="sayfa"><p>Claude Code ayarların<span id="sayac" aria-live="polite"></span></p><ol aria-hidden="true"><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li></ol></div></div>
+<main class="sayfa">
+
+<section class="adim" id="adim-1">
+  <h2><b>1</b>Projeni bir kez anlat</h2>
+  <p class="sonuc">Sonunda proje klasöründe <code>CLAUDE.md</code> olur. Claude her oturumun başında onu kendi okur.</p>
+  <p>Proje klasöründe <code>claude</code> yaz, sonra şunu çalıştır:</p>
+<div class="kod"><pre>/init</pre></div>
+<p>Claude kodu okuyup dosyanın ilk hâlini yazar. Genelde fazla uzun olur, o yüzden kısalttır:</p>
+<div class="kod"><pre>CLAUDE.md'yi kısalt, 200 satırı geçmesin. Koda bakınca zaten anlaşılan her şeyi çıkar.
+
+Şunlar kalsın: çalıştırma ve kontrol komutları, uyduğumuz kurallar, yeni gelen birinin düşeceği tuzaklar.
+
+Silmeden önce neyi neden çıkaracağını listele.</pre></div>
+<h3>Bitince buna benzemeli</h3>
+<div class="kod"><pre># Su Takip
+
+Flutter uygulaması. Veriler telefonda saklanıyor, üyelik yok.
+
+## Komutlar
+- Çalıştır: flutter run
+- Kontrol: flutter analyze
+- Test: flutter test
+
+## Kurallar
+- Ekrandaki yazıları l10n dosyasına ekle, koda gömme
+- Renkler lib/theme.dart içinden gelsin
+- Yeni paket eklemeden önce bana sor
+
+## Dikkat
+- lib/eski çalışıyor ama örnek alma
+- Saatler telefonun yerel saatine göre, UTC'ye çevirme</pre></div>
+<p>Claude aynı hatayı ikinci kez yaparsa düzelt ve “bunu CLAUDE.md’ye ekle” de. Dosya böyle zamanla oturuyor.</p>
+  <h3>İzle ve oku</h3>
+  <ul class="linkler"><li><a href="https://www.youtube.com/watch?v=O0FGCxkHM-U">The CLAUDE.md file</a><small>Claude’un kendi kanalı, 3 dakika, İngilizce</small></li><li><a href="https://www.youtube.com/watch?v=NSAB4vx7F4M">CLAUDE.md, AGENTS.md ve SKILL.md Nedir?</a><small>EXCEL 751, 6 dakika, Türkçe</small></li><li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md belgesi</a><small>Resmî sayfa, İngilizce</small></li></ul>
+  <h3>Bitti mi?</h3>
+  <ul class="yap"><li><label><input type="checkbox" id="a1-1"><span>CLAUDE.md var ve 200 satırdan kısa</span></label></li><li><label><input type="checkbox" id="a1-2"><span>Çalıştırma ve kontrol komutları içinde yazıyor</span></label></li><li><label><input type="checkbox" id="a1-3"><span>Yeni oturumda <code>/context all</code> yazınca dosya listede görünüyor</span></label></li></ul>
+</section>
+<section class="adim" id="adim-2">
+  <h2><b>2</b>Yasakları baştan koy</h2>
+  <p class="sonuc">Sonunda Claude şifre dosyanı okuyamaz, kodunu da senden habersiz GitHub’a gönderemez.</p>
+  <p>CLAUDE.md’ye yazdığın kural bir rica, Claude bazen atlayabilir. <code>deny</code> listesindeki yasağı ise Claude Code kendisi uygular, hangi modda çalışırsan çalış geçerli.</p>
+<p>Proje klasöründe <code>.claude/settings.json</code> dosyasına şunu koy. 3. adımı da yapacaksan bekle, orada ikisinin birleşmiş hâli var.</p>
+<div class="kod"><pre>{
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Bash(git push *)",
+      "Edit(./android/**)"
+    ]
+  }
+}</pre></div>
+<table class="ust"><tr><th><code>Read(.env)</code></th><td>Şifrelerin durduğu dosyayı okuyamaz.</td></tr><tr><th><code>Bash(git push *)</code></th><td>Kodu GitHub’a gönderemez, onu sen yaparsın.</td></tr><tr><th><code>Edit(./android/**)</code></th><td>Bu klasöre dokunamaz. Örnek olsun diye koydum, kendi dokunulmaz klasörünü yaz.</td></tr></table>
+<h3>Dosyayla uğraşmak istemezsen</h3>
+<div class="kod"><pre>Bu projenin .claude/settings.json dosyasına yasak ekle: .env dosyalarını okuma, git push yapma, <mark>android</mark> klasörünü değiştirme. deny listesine yaz, var olan ayarları silme. Bitince dosyanın son hâlini göster.</pre></div>
+<p class="not">Yasak, komut nasıl yazıldıysa ona bakıyor. <code>git push</code>’u yakalar ama aynı işi yapan değişik bir komutu kaçırabilir. Çok önemli bir şifren varsa proje klasöründe hiç tutma.</p>
+  <h3>İzle ve oku</h3>
+  <ul class="linkler"><li><a href="https://www.youtube.com/watch?v=Ru5vtumHM1U">Claude Code’un Kuralları Değişti: Yeni 5 Kural</a><small>Mert Durmazer, 12 dakika, Türkçe</small></li><li><a href="https://www.youtube.com/watch?v=88ugSnswWHI">CLAUDE.md ve AGENTS.md Nasıl Yazılır? Skill, Hook ve İzinler</a><small>eqlx, 8 dakika, Türkçe</small></li><li><a href="https://code.claude.com/docs/en/permissions">İzinler belgesi</a><small>Resmî sayfa, İngilizce</small></li></ul>
+  <h3>Bitti mi?</h3>
+  <ul class="yap"><li><label><input type="checkbox" id="a2-1"><span><code>/permissions</code> yazınca yasaklarım listede</span></label></li><li><label><input type="checkbox" id="a2-2"><span>“.env dosyasını oku” dedim, okuyamadı</span></label></li><li><label><input type="checkbox" id="a2-3"><span>.env dosyam .gitignore içinde</span></label></li></ul>
+</section>
+<section class="adim" id="adim-3">
+  <h2><b>3</b>İşini kendi denetlesin</h2>
+  <p class="sonuc">Sonunda Claude “bitti” dediği anda kontrol kendiliğinden çalışır. Hata varsa duramaz, düzeltmeye devam eder.</p>
+  <p>Bunun adı Stop hook. Aşağıdaki dosyada 2. adımın yasakları da var, <code>.claude/settings.json</code> içine bunu koyman yeterli:</p>
+<div class="kod"><pre>{
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Bash(git push *)",
+      "Edit(./android/**)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "flutter analyze --no-fatal-infos 1&gt;&amp;2 || exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}</pre></div>
+<p>Flutter kullanmıyorsan sadece komutu değiştir:</p>
+<table class="ust"><tr><th>Web</th><td><code>npm run lint 1&gt;&amp;2 || exit 2</code></td></tr><tr><th>TypeScript</th><td><code>npx tsc --noEmit 1&gt;&amp;2 || exit 2</code></td></tr><tr><th>Python</th><td><code>pytest 1&gt;&amp;2 || exit 2</code></td></tr></table>
+<p>Bu kontrol her cevabın sonunda çalışır, yani birkaç saniye bekletir. Uzun süren testleri buraya koyma.</p>
+<h3>Mac’te bir de haber versin</h3>
+<p>Claude senden onay beklerken bildirim gelsin istersen bunu yazman yeterli:</p>
+<div class="kod"><pre>Kullanıcı ayarlarıma (~/.claude/settings.json) bir Notification hook ekle: benden bir şey beklediğinde osascript ile Mac bildirimi göstersin. Var olan ayarları silme.</pre></div>
+  <h3>İzle ve oku</h3>
+  <ul class="linkler"><li><a href="https://www.youtube.com/watch?v=IkaPHiMDazM">Hooks in Claude Code</a><small>Claude’un kendi kanalı, 3 dakika, İngilizce</small></li><li><a href="https://www.youtube.com/watch?v=1kslBISorjk">Claude Code Hooks: Claude’a Rica Etme, Kural Koy</a><small>kaandoganai, 9 dakika, Türkçe</small></li><li><a href="https://code.claude.com/docs/en/hooks-guide">Hook rehberi</a><small>Resmî sayfa, İngilizce. Hazır örnekler var.</small></li></ul>
+  <h3>Bitti mi?</h3>
+  <ul class="yap"><li><label><input type="checkbox" id="a3-1"><span><code>/hooks</code> yazınca Stop satırında görünüyor</span></label></li><li><label><input type="checkbox" id="a3-2"><span>Koda bilerek hata koydurdum, düzeltmeden duramadı</span></label></li></ul>
+</section>
+<section class="adim" id="adim-4">
+  <h2><b>4</b>Tekrar eden işi kısalt</h2>
+  <p class="sonuc">Sonunda uzun uzun anlattığın bir işi tek kelimeyle yaptırırsın.</p>
+  <p>Skill, içinde tarif yazan bir dosya. Klasörün adı komutun adı oluyor. Şunu <code>.claude/skills/surum/SKILL.md</code> olarak kaydet:</p>
+<div class="kod"><pre>---
+name: surum
+description: Yeni sürümü yayına hazırlar
+disable-model-invocation: true
+---
+
+Yeni sürümü hazırla. Bu sürümde değişen: $ARGUMENTS
+
+1. pubspec.yaml içindeki sürüm numarasını bir artır.
+2. flutter analyze ve flutter test çalıştır. Hata varsa dur, bana söyle.
+3. "Bu sürümde neler yeni" yazısını Türkçe ve İngilizce yaz, en fazla 3 madde.
+4. flutter build appbundle ile paketi hazırla.
+5. Sürüm numarasını, paketin yerini ve yazıları tek mesajda özetle.
+
+Mağazaya yükleme, git push yapma.</pre></div>
+<p>Artık şunu yazman yeterli:</p>
+<div class="kod"><pre>/surum koyu tema eklendi</pre></div>
+<p><code>disable-model-invocation: true</code> satırı, bunu sadece senin çağırabilmen için. Claude kendi kafasına göre sürüm çıkarmaz.</p>
+<h3>Kendi skill’ini yazdır</h3>
+<p>Bir işi Claude’la bir kez güzelce bitir, sonra aynı sohbette şunu yaz:</p>
+<div class="kod"><pre>Az önce yaptığımız işi bir daha anlatmak istemiyorum. Adımlarını .claude/skills/<mark>ceviri</mark>/SKILL.md olarak yaz. Kısa olsun, sadece ben çağırınca çalışsın.</pre></div>
+<p>Sırayla şunları yapardım: <code>/surum</code> yeni sürümü hazırlar, <code>/ceviri</code> eksik dilleri tamamlar, <code>/kontrol</code> ekranları tek tek gezer, <code>/magaza</code> mağaza yazısını yazar.</p>
+  <h3>İzle ve oku</h3>
+  <ul class="linkler"><li><a href="https://www.youtube.com/watch?v=outny_anbdo">“Skill bilmeyen yakında işsiz kalır”</a><small>Doruk Yalçınsoy, 19 dakika, Türkçe</small></li><li><a href="https://www.youtube.com/watch?v=UL3YMAHv7p4">Claude Skill’lerini YANLIŞ Kuruyorsun: Doğrusu Bu</a><small>Mücteba Dikmen, 20 dakika, Türkçe</small></li><li><a href="https://code.claude.com/docs/en/skills">Skill belgesi</a><small>Resmî sayfa, İngilizce</small></li></ul>
+  <h3>Bitti mi?</h3>
+  <ul class="yap"><li><label><input type="checkbox" id="a4-1"><span>En sık tekrar ettiğim işi seçtim</span></label></li><li><label><input type="checkbox" id="a4-2"><span>Skill dosyası hazır, <code>/</code> yazınca listede çıkıyor</span></label></li><li><label><input type="checkbox" id="a4-3"><span>Bir kez çalıştırdım, eksik adımını ekledim</span></label></li></ul>
+</section>
+<section class="adim" id="adim-5">
+  <h2><b>5</b>Geri sarmayı öğren</h2>
+  <p class="sonuc">Sonunda bir şey bozulduğunda saatlerce uğraşmak yerine birkaç saniyede eski hâline dönersin.</p>
+  <p>Yazı kutusu boşken <b>Esc</b>’e iki kez bas (ya da <code>/rewind</code> yaz). Mesajların listelenir, birini seçip kodu, sohbeti ya da ikisini birden o ana döndürürsün.</p>
+<table class=""><tr><th>Kodu bozdu</th><td><b>Esc Esc</b>, kodu geri al</td></tr><tr><th>Yeni bir konuya geçiyorsun</th><td><code>/clear</code>, sohbeti temizler</td></tr><tr><th>Aynı iş uzadıkça uzadı</th><td><code>/compact</code>, sohbeti özetleyip yer açar</td></tr><tr><th>Her şey çalışıyor</th><td>Git’e kaydet</td></tr></table>
+<h3>Neden yine de Git lazım?</h3>
+<p>Geri sarma, Claude’un kendi düzenlediği dosyaları geri alır. Sildirdiğin bir klasör ya da komutla değişen dosyalar geri gelmeyebilir. Eski oturumların kayıtları da yaklaşık 30 gün sonra siliniyor. O yüzden çalışan her hâli kaydet:</p>
+<div class="kod"><pre>Bu hâli çalışıyor. Git'e kaydet, açıklamasına ne eklediğimizi yaz. Göndermeyi ben yapacağım.</pre></div>
+<h3>İki kez düzeltti, hâlâ bozuksa</h3>
+<p>Üçüncüyü isteme. Geri sar ve öğrendiğini ekleyip isteği baştan yaz:</p>
+<div class="kod"><pre><mark>Bildirim ekle</mark>. Daha önce <mark>eski paketi</mark> denedik, <mark>Android 14'te</mark> çalışmadı, o yolu kullanma. Önce ne yapacağını 3 maddeyle anlat, onaylayınca başla.</pre></div>
+  <h3>İzle ve oku</h3>
+  <ul class="linkler"><li><a href="https://www.youtube.com/watch?v=vlfCjWuv4es">Rethinking Claude Code Best Practices</a><small>AI Engineer, 17 dakika, İngilizce</small></li><li><a href="https://www.youtube.com/watch?v=zFERmeNm4ps">How To Rewind In Claude Code CLI</a><small>AJ Tech Tutorials, 2 dakika, İngilizce</small></li><li><a href="https://code.claude.com/docs/en/checkpointing">Geri sarma belgesi</a><small>Resmî sayfa, İngilizce</small></li></ul>
+  <h3>Bitti mi?</h3>
+  <ul class="yap"><li><label><input type="checkbox" id="a5-1"><span>Küçük bir değişiklik yaptırıp Esc Esc ile geri aldım</span></label></li><li><label><input type="checkbox" id="a5-2"><span>Projem Git’te, çalışan hâli kayıtlı</span></label></li></ul>
+</section>
+<section>
+  <h2>Takılırsan</h2>
+  <details><summary>Claude Code daha kurulu değil</summary><p>İlk rehberin 2. adımında kurulum var: <a href="../ilk-uygulama/#adim-2">Claude Code’u kur</a>. Bitince buraya dön.</p></details>
+  <details><summary>settings.json’ı koydum, hiçbir şey değişmedi</summary><p>Dosyanın yeri tam olarak <code>proje klasörün/.claude/settings.json</code> olmalı. Sonra virgüllere bak, bir tane fazlası dosyayı bozar. Emin değilsen “settings.json geçerli mi, kontrol et” de.</p></details>
+  <details><summary>Stop hook hiç bırakmıyor</summary><p>Projende eskiden kalma hatalar olabilir. Önce “flutter analyze’ın bulduğu her şeyi düzelt” de. Üst üste 8 kez engellerse Claude Code zaten kendisi durduruyor.</p></details>
+  <details><summary>Bu dosyaları GitHub’a koyayım mı?</summary><p><code>CLAUDE.md</code>, <code>.claude/settings.json</code> ve skill’leri koy, başka bilgisayarda da işine yarar. İçlerine şifre yazma.</p></details>
+</section>
+</main>
+<footer><div class="sayfa">
+  <h2>Kurunca bana yaz</h2>
+  <p>En çok hangi skill’i kullandığını merak ediyorum, DM’den yaz. Yeni rehberler de Instagram’da.</p>
+  <a class="ig" href="https://www.instagram.com/uemirhanselim.dev/">@uemirhanselim.dev</a>
+  <p>Hazırlayan Emirhan Selim Uzun, <a href="https://uemirhanselim.github.io/rehber/">diğer rehberler</a>. Ayarlar 27 Aralık 2026’da Claude Code’un resmî belgelerinden kontrol edildi. Videolar kendi kanallarına ait, hiçbiri reklam değil.</p>
+</div></footer>
+<script src="../ortak/betik.js"></script>
+</body>
+</html>
